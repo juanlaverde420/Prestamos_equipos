@@ -1,0 +1,42 @@
+name: Pipeline DevOps basica
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  validar-proyecto:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar estructura
+        run: |
+          test -f README.md
+          test -f Dockerfile
+          test -f compose.prod.yml
+          test -f config.php
+
+      - name: Confirmar CI
+        run: echo "La validacion CI fue exitosa"
+
+  entrega-simulada:
+    needs: validar-proyecto
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generar reporte
+        run: |
+          echo "Entrega simulada preparada" > reporte.txt
+          echo "Rama: ${{ github.ref_name }}" >> reporte.txt
+          echo "Autor: ${{ github.actor }}" >> reporte.txt
+
+      - name: Subir reporte
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-entrega
+          path: reporte.txt

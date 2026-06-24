@@ -1,0 +1,17 @@
+name: Build Docker Image
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-image:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir imagen Docker
+        run: docker build -t app-demo:latest .
+
+      - name: Ver imagenes disponibles
+        run: docker images

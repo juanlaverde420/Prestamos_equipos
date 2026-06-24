@@ -1,0 +1,22 @@
+name: Artefacto de prueba
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generar-artefacto:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Crear evidencia
+        run: |
+          echo "Evidencia del workflow" > evidencia.txt
+          echo "Fecha: $(date)" >> evidencia.txt
+
+      - name: Subir artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencia-workflow
+          path: evidencia.txt
