@@ -1,13 +1,18 @@
 <?php
 session_start();
 
-// Configuración de base de datos
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'gestion_equipos');
+// ── Credenciales desde Docker secrets o variables de entorno ──────────────
+$secret_file = '/run/secrets/db_password';
+$db_pass = file_exists($secret_file)
+    ? trim(file_get_contents($secret_file))
+    : (getenv('DB_PASS') ?: '');   // fallback para desarrollo local
 
-function getDB() {// Conexión usando PDO
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', $db_pass);
+define('DB_NAME', getenv('DB_NAME') ?: 'gestion_equipos');
+
+function getDB() {
     $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8";
     $pdo = new PDO($dsn, DB_USER, DB_PASS, [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
