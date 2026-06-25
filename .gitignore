@@ -1,3 +1,10 @@
 secrets/
 .env
 vendor/
+# Terraform
+semana10-iac-observabilidad/iac/.terraform/
+semana10-iac-observabilidad/iac/.terraform.lock.hcl
+semana10-iac-observabilidad/iac/terraform.tfstate
+semana10-iac-observabilidad/iac/terraform.tfstate.backup
+semana10-iac-observabilidad/iac/infra-generada.txt
+semana10-iac-observabilidad/iac/env-variables.txt

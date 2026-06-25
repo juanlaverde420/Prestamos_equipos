@@ -23,20 +23,19 @@ services:
     image: mysql:8.0
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_password
+      MYSQL_ROOT_PASSWORD: miguelanjel131
       MYSQL_DATABASE: gestion_equipos
-    secrets:
-      - db_password
     volumes:
-      - db-data:/var/lib/mysql   # persistencia de datos
+      - db-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pmiguelanjel131"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 10
+      start_period: 40s
 
 volumes:
-  db-data:   # los datos de MySQL sobreviven si reinicias el contenedor
+  db-data:
 
 secrets:
   db_password:
